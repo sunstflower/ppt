@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { Workflow } from 'lucide-react'
 
 export default function ProcessModelView() {
@@ -24,7 +24,7 @@ export default function ProcessModelView() {
 
       <div className="flex flex-wrap gap-3">
         {phases.map((phase, index) => (
-          <motion.div
+          <Motion.div
             key={phase}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -35,10 +35,9 @@ export default function ProcessModelView() {
               {index + 1}
             </span>
             <span>{phase}</span>
-          </motion.div>
+          </Motion.div>
         ))}
       </div>
     </section>
   )
 }
-

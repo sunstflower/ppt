@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import TestingView from '../../modules/testing/TestingView.jsx'
 
 export default function TestingPage() {
   return (
@@ -18,15 +19,25 @@ export default function TestingPage() {
           </Link>
         </div>
 
-        <section className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/55 p-6 shadow-[0_24px_70px_-34px_rgba(0,0,0,0.9),0_1px_0_rgba(255,255,255,0.05)] backdrop-blur">
-          <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]" />
-          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">测试</h1>
-          <p className="mt-2 text-sm text-slate-400">
-            动画展示页面占位：后续在这里放交互动画内容。
-          </p>
+        <section className="relative overflow-hidden rounded-[2rem] border border-slate-800/80 bg-slate-900/55 p-6 shadow-[0_24px_70px_-34px_rgba(0,0,0,0.9),0_1px_0_rgba(255,255,255,0.05)] backdrop-blur md:p-7">
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.05)_0%,rgba(255,255,255,0)_38%,rgba(16,185,129,0.06)_100%)]" />
+          <div className="pointer-events-none absolute inset-0 rounded-[2rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]" />
+
+          <div className="relative">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/16 bg-emerald-300/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-emerald-100/90">
+              Software Testing
+            </div>
+            <h1 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">测试</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300/80">
+              从最小代码单元到最终用户验收，测试通过分层验证、缺陷跟踪与回归检查，持续保证软件质量。
+            </p>
+          </div>
+
+          <div className="relative mt-6">
+            <TestingView />
+          </div>
         </section>
       </div>
     </div>
   )
 }
-

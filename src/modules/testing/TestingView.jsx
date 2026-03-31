@@ -1,17 +1,87 @@
-import { motion } from 'framer-motion'
-import { ShieldCheck } from 'lucide-react'
+import { motion as Motion } from 'framer-motion'
+import {
+  BadgeCheck,
+  Bug,
+  CheckCircle2,
+  ClipboardCheck,
+  ShieldCheck,
+  Siren,
+} from 'lucide-react'
 
 export default function TestingView() {
-  const rings = [
-    { label: '单元测试', tone: 'green', desc: '验证最小单元的正确性' },
-    { label: '集成测试', tone: 'amber', desc: '验证模块之间的协作' },
-    { label: '系统 / 验收测试', tone: 'red', desc: '从用户视角检查整体质量' },
+  const testLevels = [
+    {
+      label: '单元测试',
+      tone: 'green',
+      desc: '验证函数、类和组件等最小单元的逻辑正确性。',
+      focus: '速度快、定位准、覆盖细节',
+    },
+    {
+      label: '集成测试',
+      tone: 'amber',
+      desc: '验证模块之间的接口调用、数据流和协同是否正常。',
+      focus: '关注接口契约与协作链路',
+    },
+    {
+      label: '系统测试',
+      tone: 'sky',
+      desc: '站在完整系统视角检查功能、性能和稳定性。',
+      focus: '覆盖真实运行环境下的整体行为',
+    },
+    {
+      label: '验收测试',
+      tone: 'red',
+      desc: '从用户和业务目标出发确认系统是否真正可交付。',
+      focus: '检验“是否满足需求并可上线”',
+    },
+  ]
+
+  const workflow = [
+    {
+      title: '测试计划',
+      detail: '明确范围、策略、资源、进度与退出条件。',
+      icon: ClipboardCheck,
+      color: 'emerald',
+    },
+    {
+      title: '设计用例',
+      detail: '围绕正常流、异常流、边界值设计测试数据。',
+      icon: Bug,
+      color: 'amber',
+    },
+    {
+      title: '执行与记录',
+      detail: '执行脚本与手工验证，记录缺陷、现象与复现路径。',
+      icon: Siren,
+      color: 'rose',
+    },
+    {
+      title: '回归与评估',
+      detail: '修复后重新验证，并评估质量是否达到发布标准。',
+      icon: CheckCircle2,
+      color: 'sky',
+    },
+  ]
+
+  const principles = [
+    '测试目标是尽早发现问题，而不是证明程序绝对无错。',
+    '好的测试要覆盖高风险场景、边界条件和关键业务路径。',
+    '测试应具备可重复性，结果可追踪、缺陷可复现。',
+    '自动化测试适合高频回归，手工测试适合探索体验问题。',
   ]
 
   const toneToColor = {
     green: 'from-emerald-400/30 to-emerald-500/20 border-emerald-500/60',
     amber: 'from-amber-400/25 to-amber-500/20 border-amber-500/60',
+    sky: 'from-sky-400/25 to-cyan-500/20 border-sky-500/60',
     red: 'from-rose-400/25 to-rose-500/20 border-rose-500/60',
+  }
+
+  const iconTone = {
+    emerald: 'bg-emerald-500/12 text-emerald-300 border-emerald-400/30',
+    amber: 'bg-amber-500/12 text-amber-300 border-amber-400/30',
+    rose: 'bg-rose-500/12 text-rose-300 border-rose-400/30',
+    sky: 'bg-sky-500/12 text-sky-300 border-sky-400/30',
   }
 
   return (
@@ -26,25 +96,75 @@ export default function TestingView() {
         </div>
       </header>
 
-      <div className="flex flex-wrap justify-center gap-4">
-        {rings.map((ring, index) => (
-          <motion.div
-            key={ring.label}
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {testLevels.map((item, index) => (
+          <Motion.div
+            key={item.label}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: index * 0.09 }}
-            className={`relative flex h-32 w-32 flex-col items-center justify-center rounded-full border bg-gradient-to-b ${toneToColor[ring.tone]} text-center`}
+            className={`relative overflow-hidden rounded-2xl border bg-gradient-to-b p-5 ${toneToColor[item.tone]}`}
           >
-            <div className="text-xs font-semibold text-slate-50">
-              {ring.label}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),transparent_56%)]" />
+            <div className="relative flex items-center gap-2 text-xs font-semibold text-slate-50">
+              <BadgeCheck className="h-4 w-4" />
+              {item.label}
             </div>
-            <div className="mt-1 px-4 text-[10px] text-slate-100/80">
-              {ring.desc}
+            <div className="relative mt-3 text-xs leading-5 text-slate-100/85">{item.desc}</div>
+            <div className="relative mt-4 rounded-xl border border-white/10 bg-slate-950/25 px-3 py-2 text-[11px] text-slate-100/75">
+              核心关注：{item.focus}
             </div>
-          </motion.div>
+          </Motion.div>
         ))}
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-4">
+          <div className="mb-4 text-sm font-semibold text-slate-100">测试流程</div>
+          <div className="space-y-3">
+            {workflow.map((item, index) => {
+              const Icon = item.icon
+
+              return (
+                <Motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, x: -14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.18 + index * 0.08 }}
+                  className="flex gap-3 rounded-xl border border-slate-700/70 bg-slate-800/80 p-3"
+                >
+                  <div
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${iconTone[item.color]}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-medium text-slate-100">{item.title}</div>
+                    <div className="mt-1 text-xs leading-5 text-slate-400">{item.detail}</div>
+                  </div>
+                </Motion.div>
+              )
+            })}
+          </div>
+        </div>
+
+        <Motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-4"
+        >
+          <div className="mb-4 text-sm font-semibold text-slate-100">关键知识点</div>
+          <div className="space-y-3 text-xs leading-5 text-slate-300">
+            {principles.map((item) => (
+              <div key={item} className="flex gap-3 rounded-xl bg-slate-800/80 px-3 py-3">
+                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </Motion.div>
       </div>
     </section>
   )
 }
-
