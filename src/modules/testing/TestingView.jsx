@@ -15,24 +15,28 @@ export default function TestingView() {
       tone: 'green',
       desc: '验证函数、类和组件等最小单元的逻辑正确性。',
       focus: '速度快、定位准、覆盖细节',
+      defects: 1,
     },
     {
       label: '集成测试',
       tone: 'amber',
       desc: '验证模块之间的接口调用、数据流和协同是否正常。',
       focus: '关注接口契约与协作链路',
+      defects: 2,
     },
     {
       label: '系统测试',
       tone: 'sky',
       desc: '站在完整系统视角检查功能、性能和稳定性。',
       focus: '覆盖真实运行环境下的整体行为',
+      defects: 3,
     },
     {
       label: '验收测试',
       tone: 'red',
       desc: '从用户和业务目标出发确认系统是否真正可交付。',
       focus: '检验“是否满足需求并可上线”',
+      defects: 4,
     },
   ]
 
@@ -92,31 +96,62 @@ export default function TestingView() {
         </div>
         <div>
           <h2 className="text-lg font-semibold text-slate-50">测试</h2>
-          <p className="text-xs text-slate-400">多层防线共同保证软件质量</p>
+          <p className="text-xs text-slate-400">用多层测试与闭环流程把缺陷逐步拦截</p>
         </div>
       </header>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {testLevels.map((item, index) => (
-          <Motion.div
-            key={item.label}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: index * 0.09 }}
-            className={`relative overflow-hidden rounded-2xl border bg-gradient-to-b p-5 ${toneToColor[item.tone]}`}
-          >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),transparent_56%)]" />
-            <div className="relative flex items-center gap-2 text-xs font-semibold text-slate-50">
-              <BadgeCheck className="h-4 w-4" />
-              {item.label}
+      <Motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+        className="rounded-2xl border border-slate-700/70 bg-slate-950/70 p-5"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-200/80">
+              Defect Defense
             </div>
-            <div className="relative mt-3 text-xs leading-5 text-slate-100/85">{item.desc}</div>
-            <div className="relative mt-4 rounded-xl border border-white/10 bg-slate-950/25 px-3 py-2 text-[11px] text-slate-100/75">
-              核心关注：{item.focus}
-            </div>
-          </Motion.div>
-        ))}
-      </div>
+            <h3 className="mt-2 text-lg font-semibold text-slate-50">缺陷在不同测试层的逐级拦截</h3>
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {testLevels.map((item, index) => (
+            <Motion.div
+              key={item.label}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: index * 0.09 }}
+              className={`relative overflow-hidden rounded-2xl border bg-gradient-to-b p-5 ${toneToColor[item.tone]}`}
+            >
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),transparent_56%)]" />
+              <Motion.div
+                animate={{ y: [0, -5, 0] }}
+                transition={{ duration: 2.1, repeat: Infinity, delay: index * 0.22 }}
+                className="relative flex items-center gap-2 text-xs font-semibold text-slate-50"
+              >
+                <BadgeCheck className="h-4 w-4" />
+                {item.label}
+              </Motion.div>
+              <div className="relative mt-3 text-xs leading-5 text-slate-100/85">{item.desc}</div>
+              <div className="relative mt-4 rounded-xl border border-white/10 bg-slate-950/25 px-3 py-2 text-[11px] text-slate-100/75">
+                核心关注：{item.focus}
+              </div>
+              <div className="relative mt-4 flex items-center gap-1.5">
+                {Array.from({ length: item.defects }).map((_, dotIndex) => (
+                  <Motion.span
+                    key={`${item.label}-${dotIndex}`}
+                    animate={{ scale: [1, 1.25, 1], opacity: [0.55, 1, 0.55] }}
+                    transition={{ duration: 1.8, repeat: Infinity, delay: index * 0.2 + dotIndex * 0.12 }}
+                    className="h-2.5 w-2.5 rounded-full bg-white/80"
+                  />
+                ))}
+                <span className="ml-2 text-[11px] text-slate-100/70">示意该层可发现的典型问题</span>
+              </div>
+            </Motion.div>
+          ))}
+        </div>
+      </Motion.div>
 
       <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-4">
@@ -131,8 +166,11 @@ export default function TestingView() {
                   initial={{ opacity: 0, x: -14 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.18 + index * 0.08 }}
-                  className="flex gap-3 rounded-xl border border-slate-700/70 bg-slate-800/80 p-3"
+                  className="relative flex gap-3 rounded-xl border border-slate-700/70 bg-slate-800/80 p-3"
                 >
+                  {index !== workflow.length - 1 ? (
+                    <div className="pointer-events-none absolute bottom-[-14px] left-8 top-full w-px bg-gradient-to-b from-emerald-400/60 to-transparent" />
+                  ) : null}
                   <div
                     className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${iconTone[item.color]}`}
                   >
@@ -156,11 +194,21 @@ export default function TestingView() {
         >
           <div className="mb-4 text-sm font-semibold text-slate-100">关键知识点</div>
           <div className="space-y-3 text-xs leading-5 text-slate-300">
-            {principles.map((item) => (
-              <div key={item} className="flex gap-3 rounded-xl bg-slate-800/80 px-3 py-3">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+            {principles.map((item, index) => (
+              <Motion.div
+                key={item}
+                initial={{ opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.44 + index * 0.07 }}
+                className="flex gap-3 rounded-xl bg-slate-800/80 px-3 py-3"
+              >
+                <Motion.span
+                  animate={{ scale: [1, 1.3, 1] }}
+                  transition={{ duration: 2, repeat: Infinity, delay: index * 0.2 }}
+                  className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-400"
+                />
                 <span>{item}</span>
-              </div>
+              </Motion.div>
             ))}
           </div>
         </Motion.div>

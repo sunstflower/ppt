@@ -93,7 +93,7 @@ export default function DesignView() {
         </div>
         <div>
           <h2 className="text-lg font-semibold text-slate-50">系统设计</h2>
-          <p className="text-xs text-slate-400">从需求到实现蓝图的结构化建模过程</p>
+          <p className="text-xs text-slate-400">用分层动画把“从需求到蓝图”的拆解过程讲清楚</p>
         </div>
       </header>
 
@@ -101,15 +101,13 @@ export default function DesignView() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45 }}
-        className="grid gap-4 lg:grid-cols-[1.25fr_0.75fr]"
+        className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]"
       >
         <div className="rounded-2xl border border-slate-700/70 bg-slate-950/70 p-5">
           <div className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-200/80">
             Design Goals
           </div>
-          <h3 className="mt-2 text-xl font-semibold text-slate-50">
-            系统设计解决什么问题？
-          </h3>
+          <h3 className="mt-2 text-xl font-semibold text-slate-50">系统设计解决什么问题？</h3>
           <div className="mt-4 space-y-3">
             {designGoals.map((goal, index) => (
               <Motion.div
@@ -134,12 +132,9 @@ export default function DesignView() {
           transition={{ delay: 0.12 }}
           className="relative overflow-hidden rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-500/10 via-slate-900/90 to-slate-950 p-5"
         >
-          <div className="absolute inset-x-6 top-8 h-px bg-gradient-to-r from-transparent via-violet-300/50 to-transparent" />
-          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-200/80">
-            Core View
-          </div>
-          <div className="mt-5 flex min-h-[220px] flex-col justify-center gap-3">
-            {layers.slice(0, 3).map((layer, index) => (
+          <div className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-200/80">Layered Demo</div>
+          <div className="mt-5 flex min-h-[250px] flex-col justify-center gap-3">
+            {layers.map((layer, index) => (
               <Motion.div
                 key={layer.label}
                 initial={{ opacity: 0, y: 22 }}
@@ -147,11 +142,14 @@ export default function DesignView() {
                 transition={{ delay: 0.18 + index * 0.1 }}
                 className="relative rounded-xl border border-slate-700/70 bg-slate-950/75 px-4 py-3"
               >
+                <Motion.div
+                  animate={{ x: [0, 10, 0] }}
+                  transition={{ duration: 2.2, repeat: Infinity, delay: index * 0.24 }}
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1 rounded-l-xl bg-gradient-to-b from-violet-300/70 to-transparent"
+                />
                 <div className="flex items-center justify-between gap-3">
                   <div className="text-sm font-medium text-slate-100">{layer.label}</div>
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                    {layer.badge}
-                  </div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-slate-400">{layer.badge}</div>
                 </div>
                 <div className="mt-1 text-xs text-slate-400">{layer.detail}</div>
               </Motion.div>
@@ -161,55 +159,57 @@ export default function DesignView() {
       </Motion.div>
 
       <div className="space-y-3">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <h3 className="text-sm font-semibold text-slate-100">设计层次</h3>
-            <p className="text-xs text-slate-400">系统设计通常从宏观架构逐步细化到接口与数据</p>
-          </div>
+        <div>
+          <h3 className="text-sm font-semibold text-slate-100">设计层次</h3>
+          <p className="text-xs text-slate-400">动画突出“先架构、再模块、再数据、最后接口”的逐步细化关系</p>
         </div>
 
         {layers.map((layer, index) => {
           const Icon = layer.icon
 
           return (
-          <Motion.div
-            key={layer.label}
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: index * 0.08 }}
-            className="rounded-2xl border border-slate-700/70 bg-slate-900/80 px-4 py-4 text-sm"
-          >
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div className="flex items-start gap-3">
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-gradient-to-br ${layer.tone}`}>
-                  <Icon className="h-4 w-4" />
-                </span>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-300">
-                      {layer.badge}
-                    </span>
-                    <div className="font-medium text-slate-100">{layer.label}</div>
+            <Motion.div
+              key={layer.label}
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: index * 0.08 }}
+              className="rounded-2xl border border-slate-700/70 bg-slate-900/80 px-4 py-4 text-sm"
+            >
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                <div className="flex items-start gap-3">
+                  <Motion.span
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{ duration: 2.3, repeat: Infinity, delay: index * 0.2 }}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-gradient-to-br ${layer.tone}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </Motion.span>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+                        {layer.badge}
+                      </span>
+                      <div className="font-medium text-slate-100">{layer.label}</div>
+                    </div>
+                    <div className="mt-1 text-xs leading-5 text-slate-400">{layer.detail}</div>
                   </div>
-                  <div className="mt-1 text-xs leading-5 text-slate-400">{layer.detail}</div>
+                </div>
+
+                <div className="grid gap-2 md:grid-cols-3 lg:min-w-[420px]">
+                  {layer.points.map((point, pointIndex) => (
+                    <Motion.div
+                      key={point}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1 + index * 0.08 + pointIndex * 0.05 }}
+                      className="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-200"
+                    >
+                      {point}
+                    </Motion.div>
+                  ))}
                 </div>
               </div>
-
-              <div className="grid gap-2 md:grid-cols-3 lg:min-w-[420px]">
-                {layer.points.map((point, pointIndex) => (
-                  <Motion.div
-                    key={point}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 + index * 0.08 + pointIndex * 0.05 }}
-                    className="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-200"
-                  >
-                    {point}
-                  </Motion.div>
-                ))}
-              </div>
-            </div>
-          </Motion.div>
+            </Motion.div>
           )
         })}
       </div>
@@ -263,11 +263,9 @@ export default function DesignView() {
       </div>
 
       <section className="rounded-2xl border border-slate-700/70 bg-slate-950/60 p-5">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <h3 className="text-sm font-semibold text-slate-100">设计关注的质量属性</h3>
-            <p className="mt-1 text-xs text-slate-400">优秀设计不只关心功能是否实现，还关心系统长期运行质量</p>
-          </div>
+        <div>
+          <h3 className="text-sm font-semibold text-slate-100">设计关注的质量属性</h3>
+          <p className="mt-1 text-xs text-slate-400">优秀设计不只关心功能实现，也关心长期演进质量</p>
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {qualityAttributes.map((item, index) => {
@@ -281,9 +279,13 @@ export default function DesignView() {
                 transition={{ delay: 0.18 + index * 0.08 }}
                 className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4"
               >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-300">
+                <Motion.div
+                  animate={{ rotate: [0, 6, 0, -6, 0] }}
+                  transition={{ duration: 3.2, repeat: Infinity, delay: index * 0.35 }}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-300"
+                >
                   <Icon className="h-5 w-5" />
-                </div>
+                </Motion.div>
                 <div className="mt-3 text-sm font-medium text-slate-100">{item.label}</div>
                 <div className="mt-1 text-xs leading-5 text-slate-400">{item.desc}</div>
               </Motion.div>

@@ -23,3 +23,9 @@
 ## Maintenance
 - Keep this file updated when the repository adopts a new hosting platform, workflow, or reporting requirement.
 - Keep instructions concise and operational.
+
+## Animation requirements
+- For software engineering knowledge-point modules, use `framer-motion` to build intuitive instructional animations, not just static card entry effects.
+- Animations should directly express the concept being explained, such as flow progression, layered decomposition, requirement refinement, or testing defense/feedback loops.
+- The four core topics (`需求分析`, `软件过程模型`, `系统设计`, `测试`) should all include visible concept-demo animations that help classroom presentation and understanding.
+- Prefer lightweight, readable motion with clear semantic mapping; animations must support comprehension rather than distract from content.
